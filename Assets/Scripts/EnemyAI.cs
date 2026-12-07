@@ -17,7 +17,7 @@ public class EnemyAI : MonoBehaviour
     [Header("Patrol")]
     [SerializeField] private Transform[] patrolPoints;     // empty GameObjects in the scene
     [SerializeField] private float pointReachedDistance = 0.3f;
-    [SerializeField] private float waitAtPoint = 1f;       // pause at each point
+    [SerializeField] private float waitAtPoint = 1f;       // pause at each point (seconds)
 
     [Header("Detection")]
     [SerializeField] private float detectRange = 6f;       // starts chasing inside this
@@ -25,7 +25,7 @@ public class EnemyAI : MonoBehaviour
 
     [Header("Attack")]
     [SerializeField] private float attackRange = 1.3f;
-    [SerializeField] private float windUpTime = 0.8f;      // the "telegraphed" player's window to dodge
+    [SerializeField] private float windUpTime = 0.8f;      // the "telegraph" -- player's window to dodge
     [SerializeField] private float cooldown = 1.5f;        // pause after attacking
     [SerializeField] private int damage = 1;
     [SerializeField] private Color windUpColor = Color.red;
@@ -63,7 +63,8 @@ public class EnemyAI : MonoBehaviour
     {
         if (isAttacking) { StopMoving(); return; }
 
-        float dist = player != null ? Vector3.Distance(transform.position, player.position) : Mathf.Infinity;
+        // Flat distance (ignores height): the enemy's position is at its feet, Croak's is mid-body
+        float dist = player != null ? FlatDistance(transform.position, player.position) : Mathf.Infinity;
 
         // Decide what to do this physics step
         if (dist <= attackRange)
@@ -101,7 +102,7 @@ public class EnemyAI : MonoBehaviour
         MoveTowards(target.position, patrolSpeed);
     }
 
-    // Turns toward the target, then walks forward 
+    // Turns toward the target, then walks forward (tank-style, like the player)
     void MoveTowards(Vector3 target, float speed)
     {
         Vector3 dir = target - transform.position;
@@ -146,7 +147,7 @@ public class EnemyAI : MonoBehaviour
         SetFlash(0f);
 
         // Only hits if the player didn't get away during the wind-up
-        if (player != null && Vector3.Distance(transform.position, player.position) <= attackRange + 0.3f)
+        if (player != null && FlatDistance(transform.position, player.position) <= attackRange + 0.3f)
             player.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
 
         yield return new WaitForSeconds(cooldown);
@@ -165,7 +166,7 @@ public class EnemyAI : MonoBehaviour
         return Vector3.Distance(a, b);
     }
 
-    // Draws the ranges in the Scene view when the enemy is selected
+    // Draws the ranges in the Scene view when the enemy is selected -- handy for level design
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow; Gizmos.DrawWireSphere(transform.position, detectRange);

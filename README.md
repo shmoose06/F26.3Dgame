@@ -20,28 +20,28 @@ GOALs: ( [+] Done | [~] Partial) __________________________
 
 [~] Health System (Patches implemented, hoping for visual changes)
 
-[] Map Creation
+[+] Map Creation
 
-[] Mini-game Puzzle creation (At least 2, hopefully 3)
+[+] Mini-game Puzzle creation (At least 2, hopefully 3)
 
-  - [] (Insert puzzle here)
+  - [+] (Soundboard puzzle)
 
-  - [] (Insert puzzle here)
+  - [+] (Lights puzzle)
 
-[] Pseudo Inventory System (Needs to hold Keys)
+[+] Pseudo Inventory System (Needs to hold Keys)
 
-[] Enemy Creation
+[+] Enemy Creation
 
-[] Enemy AI(patrol,chase,avoidable through level design)
+[+] Enemy AI(patrol,chase,avoidable through level design)
 
-  - [] Enemy #1 (duck)
-  - [] Enemy #2 (other one)
+  - [+] Enemy #1 (duck)
+  - [+] Enemy #2 (other one)
 
-[] Enemy telegraphed attacks
+[+] Enemy telegraphed attacks
 
-[] Interactable items
+[~] Interactable items
 
-[] Locked doors & smooth area transitions
+[+] Locked doors & smooth area transitions
 
 [] Patch placement (healing) throughout the levels in potentially secret areas
 

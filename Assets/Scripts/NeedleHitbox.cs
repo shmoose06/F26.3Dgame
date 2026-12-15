@@ -23,4 +23,22 @@ public class NeedleHitbox : MonoBehaviour
 
         lastLocalPosition = transform.localPosition;
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("Needle touched: " + other.name);
+        Debug.Log("IsStriking = " + IsStriking);
+
+        if (!IsStriking)
+            return;
+
+        balloonManager balloon = other.GetComponentInParent<balloonManager>();
+
+        if (balloon != null)
+        {
+            Debug.Log("POPPING BALLOON");
+            balloon.PopBalloon();
+        }
+    }
+
 }

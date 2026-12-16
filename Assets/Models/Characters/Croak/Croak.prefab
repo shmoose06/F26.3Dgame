@@ -63,5 +63,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e987b175b37a4424ab928496f2a8d989, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 177517432579688344}
   m_SourcePrefab: {fileID: 100100000, guid: e987b175b37a4424ab928496f2a8d989, type: 3}
+--- !u!1 &2459984238997744643 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e987b175b37a4424ab928496f2a8d989, type: 3}
+  m_PrefabInstance: {fileID: 3378534732408557906}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &177517432579688344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2459984238997744643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fab21a6d56364ed9b96e692221eec38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CroakWeaponIK
+  weapon: {fileID: 0}
+  gripOffset: {x: 0, y: -0.35, z: 0}
+  handWeight: 1
+  elbowHintWeight: 0.5

@@ -18,7 +18,7 @@ GOALs: ( [+] Done | [~] Partial) __________________________
 
 [+] Following Camera & Camera controls (BRACKET KEYS to rotate in 90 degree increments)  SR
 
-[~] Health System (Patches implemented, hoping for visual changes)
+[+] Health System (Patches implemented, hoping for visual changes)
 
 [+] Map Creation
 
@@ -39,11 +39,11 @@ GOALs: ( [+] Done | [~] Partial) __________________________
 
 [+] Enemy telegraphed attacks
 
-[~] Interactable items
+[+] Interactable items
 
 [+] Locked doors & smooth area transitions
 
-[] Patch placement (healing) throughout the levels in potentially secret areas
+[+] Patch placement (healing) throughout the levels in potentially secret areas
 
 [] Game over screen
 
@@ -53,14 +53,14 @@ GOALs: ( [+] Done | [~] Partial) __________________________
 
 [] Ending
 
-[] Lighting + atmosphere
+[+] Lighting + atmosphere
 
-[] Title Screen
+[~] Title Screen
 
-[] Proper Models
+[+] Proper Models
 
-[] Proper Textures
+[+] Proper Textures
 
-[] Proper Sound Effects
+[~] Proper Sound Effects
 
-[] Music
+[~] Music

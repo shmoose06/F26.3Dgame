@@ -36,6 +36,7 @@ public static class CroakTestSceneBuilder
         if (animator == null) animator = croak.AddComponent<Animator>();
         animator.runtimeAnimatorController = controller;
         animator.applyRootMotion = false;
+        croak.AddComponent<CroakWeaponIK>(); // right hand holds the Needle when he's on the Player
         PrefabUtility.SaveAsPrefabAssetAndConnect(croak, PrefabPath, InteractionMode.AutomatedAction);
 
         // Test-scene-only extras: keyboard preview, a floor, and a camera looking at his face
@@ -101,6 +102,8 @@ public static class CroakTestSceneBuilder
         controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
         controller.AddParameter("Stab", AnimatorControllerParameterType.Trigger);
 
+        EnableIKPass(controller);
+
         var sm = controller.layers[0].stateMachine;
         var sIdle = sm.AddState("Idle", new Vector3(300, 0));
         var sWalk = sm.AddState("Walk", new Vector3(300, 120));
@@ -108,6 +111,7 @@ public static class CroakTestSceneBuilder
         sIdle.motion = idle;
         sWalk.motion = walk;
         sStab.motion = stab;
+        sStab.speed = StabSpeed;
         sm.defaultState = sIdle;
 
         Link(sIdle, sWalk, 0.15f).AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
@@ -122,6 +126,59 @@ public static class CroakTestSceneBuilder
 
         AssetDatabase.SaveAssets();
         return controller;
+    }
+
+    // Menu: MURP > Make Croak Hold The Needle
+    // Adds CroakWeaponIK to the existing Croak prefab and turns on IK Pass in his controller,
+    // without rebuilding anything else.
+    [MenuItem("MURP/Make Croak Hold The Needle")]
+    public static void HoldNeedle()
+    {
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+        if (controller == null)
+        {
+            Debug.LogError("No Croak controller yet. Run MURP > Build Croak Test Scene first.");
+            return;
+        }
+        EnableIKPass(controller);
+        SetStateSpeed(controller, "Stab", StabSpeed);
+
+        var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+        try
+        {
+            if (root.GetComponent<CroakWeaponIK>() == null) root.AddComponent<CroakWeaponIK>();
+            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("Croak now holds the Needle (IK on " + PrefabPath + ").");
+    }
+
+    // The Mixamo bayonet stab is ~3.3 s long; play it faster to match the quick needle jab.
+    // To fine-tune later: Animator window > click the Stab state > Speed in the Inspector.
+    const float StabSpeed = 1.5f;
+
+    static void SetStateSpeed(AnimatorController controller, string stateName, float speed)
+    {
+        foreach (var child in controller.layers[0].stateMachine.states)
+        {
+            if (child.state.name == stateName)
+            {
+                child.state.speed = speed;
+                EditorUtility.SetDirty(child.state);
+            }
+        }
+    }
+
+    static void EnableIKPass(AnimatorController controller)
+    {
+        var layers = controller.layers;  // layers is a copy; edit it and assign it back
+        layers[0].iKPass = true;
+        controller.layers = layers;
+        EditorUtility.SetDirty(controller);
     }
 
     static AnimatorStateTransition Link(AnimatorState from, AnimatorState to, float blend)

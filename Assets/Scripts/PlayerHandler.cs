@@ -10,6 +10,8 @@ public class PlayerHandler : MonoBehaviour
     [SerializeField] private float backSpeedMult = 0.7f; //Player is slower when going backward
     [SerializeField] private float turnSpeed = 120f;
     [SerializeField] private float acceleration = 10f;
+
+    [SerializeField] private FollowPlayer playerCamera;
     private float currentSpeed = 0f;
 
     // For attack stance
@@ -58,6 +60,17 @@ public class PlayerHandler : MonoBehaviour
         //Vector3 movement = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
         //rb.MovePosition(rb.position + movement * playerSpeed * Time.fixedDeltaTime);
         **/
+
+        // Disable movement when paused
+        if (playerCamera.isPaused)
+        {
+            currentSpeed = 0f;
+
+            if (animator != null)
+                animator.SetFloat("Speed", 0f);
+
+            return;
+        }
 
         //TANK CONTROLS W/S : Forward/Backward (Relative to direction the player is facing)
         //              A/D : Turn Left/Right 
@@ -112,6 +125,12 @@ public class PlayerHandler : MonoBehaviour
 
     private void Update()
     {
+        //Disable Controls when paused
+        if (playerCamera.isPaused)
+        {
+            isPrimed = false;
+            return;
+        }
 
         //Attack stance CONTROLS
         if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))

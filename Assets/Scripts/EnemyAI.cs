@@ -38,12 +38,14 @@ public class EnemyAI : MonoBehaviour
     private bool isAttacking;
 
     private Renderer[] renderers;
+    private Animator animator; // optional: plays the attack animation (e.g. the duck's peck)
     private Color[] originalColors;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotation; // physics can't tip the enemy over
+        animator = GetComponentInChildren<Animator>();
 
         // Remember every body part's color so we can flash them and restore them later
         renderers = GetComponentsInChildren<Renderer>();
@@ -145,6 +147,7 @@ public class EnemyAI : MonoBehaviour
             yield return null;
         }
         SetFlash(0f);
+        if (animator != null) animator.SetTrigger("Attack"); // strike animation at the moment of the hit
 
         // Only hits if the player didn't get away during the wind-up
         if (player != null && FlatDistance(transform.position, player.position) <= attackRange + 0.3f)

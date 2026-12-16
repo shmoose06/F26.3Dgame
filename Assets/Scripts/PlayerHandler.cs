@@ -31,9 +31,13 @@ public class PlayerHandler : MonoBehaviour
 
     private int health = 0;
 
+    //Animation (Croak's model is a child with an Animator; found automatically)
+    [SerializeField] private Animator animator;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
 
         //Weapon Rotation when primed
         weaponDefaultRotation = wpnNeedle.localRotation;
@@ -91,6 +95,10 @@ public class PlayerHandler : MonoBehaviour
             transform.forward * currentSpeed * Time.fixedDeltaTime;
 
         rb.MovePosition(rb.position + movement);
+
+        //Walk animation follows the actual movement speed (0 = idle, 1 = full speed)
+        if (animator != null)
+            animator.SetFloat("Speed", Mathf.Abs(currentSpeed) / moveSpeed);
 
         //Rotate
         Quaternion turnRotation = Quaternion.Euler(
@@ -168,6 +176,7 @@ public class PlayerHandler : MonoBehaviour
     private IEnumerator Attack()
     {
         isAttacking = true;
+        if (animator != null) animator.SetTrigger("Stab");
 
         // Thrust forward
         while (Vector3.Distance(wpnNeedle.localPosition, weaponAttackPosition) > 0.01f)

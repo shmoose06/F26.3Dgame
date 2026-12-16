@@ -7134,6 +7134,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: swellSpeed
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: swellAmount
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3687349963116155834, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
       propertyPath: m_Name
       value: Balloon (1)
@@ -7190,6 +7198,14 @@ PrefabInstance:
     - target: {fileID: 368326388202796845, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: swellSpeed
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: swellAmount
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3687349963116155834, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
       propertyPath: m_Name
@@ -9429,6 +9445,14 @@ PrefabInstance:
     - target: {fileID: 368326388202796845, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: swellSpeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: swellAmount
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3687349963116155834, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
       propertyPath: m_Name

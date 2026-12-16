@@ -283,6 +283,7 @@ GameObject:
   - component: {fileID: 8758521554937198327}
   - component: {fileID: 2189647819574406319}
   - component: {fileID: 3010196611957904287}
+  - component: {fileID: 8954259808196964070}
   m_Layer: 0
   m_Name: Duck
   m_TagString: Untagged
@@ -404,6 +405,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 3
   hitCooldown: 0.3
+--- !u!95 &8954259808196964070
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4117408973258147376}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8b27d2fa9f93b4f51a6754e470efc431, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4434688356570778396
 GameObject:
   m_ObjectHideFlags: 0

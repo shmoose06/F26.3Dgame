@@ -1162,8 +1162,8 @@ Transform:
   m_GameObject: {fileID: 166058076}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8, y: 2.5, z: 55}
-  m_LocalScale: {x: 3, y: 5, z: 0.3}
+  m_LocalPosition: {x: -5, y: 1.54, z: 55}
+  m_LocalScale: {x: 10, y: 3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 187153393}
@@ -2886,6 +2886,56 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &533414351
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 533414353}
+  - component: {fileID: 533414352}
+  m_Layer: 0
+  m_Name: CurtainOpener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &533414352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533414351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d23be26a28f0f40ab25e40fa7c9f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CurtainOpener
+  leftCurtain: {fileID: 166058077}
+  rightCurtain: {fileID: 1797723763}
+  openWidth: 2
+  openDuration: 6
+  openMessage: The curtains begin to part...
+  openSound: {fileID: 0}
+--- !u!4 &533414353
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533414351}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.5627, y: 2.44536, z: 59.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &569969377
 GameObject:
   m_ObjectHideFlags: 0
@@ -8114,8 +8164,8 @@ Transform:
   m_GameObject: {fileID: 1797723762}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8, y: 2.5, z: 55}
-  m_LocalScale: {x: 3, y: 5, z: 0.3}
+  m_LocalPosition: {x: 5, y: 1.54, z: 55}
+  m_LocalScale: {x: 10, y: 3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 187153393}
@@ -9454,6 +9504,34 @@ PrefabInstance:
       propertyPath: swellAmount
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: onPopped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: onPopped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: onPopped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 533414352}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: onPopped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: onPopped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Open
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: onPopped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CurtainOpener, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 952831669482941067, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
+      propertyPath: onPopped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3687349963116155834, guid: e80ec05a5f3164943acaaeac5cfac600, type: 3}
       propertyPath: m_Name
       value: ' Balloon'
@@ -9491,3 +9569,4 @@ SceneRoots:
   - {fileID: 1336348424922759336}
   - {fileID: 1660061994}
   - {fileID: 1655770776}
+  - {fileID: 533414353}

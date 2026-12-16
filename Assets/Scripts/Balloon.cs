@@ -1,21 +1,25 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 // Croak stabs it with the needle, dropping a health patch.
 public class Balloon : MonoBehaviour
 {
     [Header("Swelling")]
-    [SerializeField] private float swellAmount = 0.15f; // grows up to 15% bigger, then shrinks back
+    [SerializeField] private float swellAmount = 0.15f; 
     [SerializeField] private float swellSpeed = 1.5f;
     [SerializeField] private float bobHeight = 0.15f;   // floats up and down this much
     [SerializeField] private float bobSpeed = 1f;
 
     [Header("Popping")]
     [SerializeField] private int hitsToPop = 1;
-    [SerializeField] private GameObject patchPrefab;     // dropped when popped
+    [SerializeField] private GameObject patchPrefab;     
     [SerializeField] private float patchDropHeight = 0.5f;
     [SerializeField] private AudioClip popSound;         // optional
     [SerializeField] private float popVolume = 1f;
+
+    [Header("When popped")]
+    [SerializeField] private UnityEvent onPopped; 
 
     private Vector3 baseScale;
     private Vector3 basePosition;
@@ -83,9 +87,14 @@ public class Balloon : MonoBehaviour
             Vector3 drop = transform.position;
             drop.y = patchDropHeight;
             Instantiate(patchPrefab, drop, Quaternion.identity);
+            MessageUI.Show("POP! Something fell out...");
         }
-
-        MessageUI.Show("POP! Something fell out...");
+        else
+        {
+            MessageUI.Show("POP!");
+            Debug.LogWarning(name + ": popped, but its Patch Prefab slot is empty, so nothing dropped.");
+        }
+        onPopped.Invoke(); // run whatever is hooked up in the Inspector
         Destroy(gameObject);
     }
 }

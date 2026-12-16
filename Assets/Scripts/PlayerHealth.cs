@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Croak's stuffing (health). Separate from PlayerHandler.cs so that file stays untouched.
 // Put this on the Player object, next to PlayerHandler.
 public class PlayerHealth : MonoBehaviour
 {
@@ -35,9 +36,27 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("Patched up! Stuffing: " + health);
     }
 
+    private GameObject lastPatchUsed; // stops one patch healing twice (Croak has several colliders)
+
+    // When Croak touches a patch: heal once and remove the patch, as one action.
     void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent("Patch") != null)
-            Heal(1);
+        GameObject patch = FindPatch(other.transform);
+        if (patch == null || patch == lastPatchUsed) return;
+
+        lastPatchUsed = patch;
+        Heal(1);
+        Destroy(patch); // used up, so it can't heal again or stay on the ground
+    }
+
+    // The patch's collider might be on a child, so look up through its parents for the Patch script
+    GameObject FindPatch(Transform t)
+    {
+        while (t != null)
+        {
+            if (t.GetComponent("Patch") != null) return t.gameObject;
+            t = t.parent;
+        }
+        return null;
     }
 }

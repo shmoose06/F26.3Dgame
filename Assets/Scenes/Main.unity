@@ -1934,14 +1934,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 244386473}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.44, y: 2.9, z: -9.87}
+  m_LocalRotation: {x: -0, y: 0.13163157, z: -0, w: 0.9912988}
+  m_LocalPosition: {x: -13.800952, y: 2.06, z: -9.041733}
   m_LocalScale: {x: 1.5, y: 2, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 756975207}
   m_Father: {fileID: 187153393}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 15.128, z: 0}
 --- !u!65 &244386475
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1988,7 +1988,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 3e88c99c281c07346a9efcae6043d0f8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5860,7 +5860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowPlayer
   cameraTarget: {fileID: 1625087765}
-  offset: {x: 0, y: 5, z: -8}
+  offset: {x: 0, y: 3, z: -4}
   pauseOffset: {x: 0, y: 2, z: -3}
   smoothTime: 0.25
   isPaused: 0
@@ -7513,8 +7513,8 @@ Transform:
   m_GameObject: {fileID: 1445381459}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.6, y: 2.31, z: -5.1}
-  m_LocalScale: {x: 2, y: 3, z: 3}
+  m_LocalPosition: {x: -11.57, y: 0.86, z: -4.86}
+  m_LocalScale: {x: 2, y: 3, z: 6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 187153393}

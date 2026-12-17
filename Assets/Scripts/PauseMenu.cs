@@ -28,4 +28,15 @@ public class PauseMenu : MonoBehaviour
     {
         playerCamera.SetPaused(false);
     }
+
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+        //Else in normal gameplay
+        Application.Quit();
+    }
 }

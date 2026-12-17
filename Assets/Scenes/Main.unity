@@ -1935,7 +1935,7 @@ Transform:
   m_GameObject: {fileID: 244386473}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.13163157, z: -0, w: 0.9912988}
-  m_LocalPosition: {x: -13.800952, y: 2.06, z: -9.041733}
+  m_LocalPosition: {x: -14.77, y: 2.06, z: -8.35}
   m_LocalScale: {x: 1.5, y: 2, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2284,7 +2284,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3880966956730533340, guid: 16364012785cc584690e85974b106e2b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.2
+      value: 4.73
       objectReference: {fileID: 0}
     - target: {fileID: 3880966956730533340, guid: 16364012785cc584690e85974b106e2b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2292,7 +2292,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880966956730533340, guid: 16364012785cc584690e85974b106e2b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.89
+      value: -2.62
       objectReference: {fileID: 0}
     - target: {fileID: 3880966956730533340, guid: 16364012785cc584690e85974b106e2b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2520,7 +2520,7 @@ Transform:
   m_GameObject: {fileID: 388897409}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2, y: 0, z: 0}
+  m_LocalPosition: {x: -2, y: 0, z: -3.38}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4190,7 +4190,7 @@ Transform:
   m_GameObject: {fileID: 669117804}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9, y: 0, z: -8}
+  m_LocalPosition: {x: 13.39, y: 0, z: -2.17}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5860,7 +5860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowPlayer
   cameraTarget: {fileID: 1625087765}
-  offset: {x: 0, y: 3, z: -4}
+  offset: {x: 0, y: 3.5, z: -4.5}
   pauseOffset: {x: 0, y: 2, z: -3}
   smoothTime: 0.25
   isPaused: 0
@@ -7337,7 +7337,7 @@ Transform:
   m_GameObject: {fileID: 1348160006}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9, y: 0, z: 0}
+  m_LocalPosition: {x: -7.03, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10458,7 +10458,7 @@ Transform:
   m_GameObject: {fileID: 1776400232}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.37, y: 2.31, z: -7.69}
+  m_LocalPosition: {x: -10.37, y: 2.31, z: -8.13}
   m_LocalScale: {x: 7, y: 6, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
